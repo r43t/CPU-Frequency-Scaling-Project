@@ -1,0 +1,54 @@
+## Day 8 — Part A Power Measurement Collection (First Half)
+
+### 1. Measurement Procedure
+
+Power measurements were collected for 32 × 32 and 64 × 64 matrix multiplication workloads at CPU frequencies of 80, 160, and 240 MHz. The repetition counts established on Day 7 were retained (R = 2,467 and R = 313, respectively).
+
+Five trials were recorded for each dimension-frequency combination, with CPU frequency order rotated between rounds to reduce systematic measurement bias.
+
+The Seeeduino-based INA219 logger recorded timestamped voltage, current, and power measurements at approximately 5 ms intervals. GPIO25 markers identified the active computation intervals.
+
+### 2. Data Collection Results
+
+| Parameter | Result |
+|---|---:|
+| Total trials detected | 30 |
+| Trials per dimension-frequency combination | 5 |
+| Total recorded samples | 239,951 |
+| Recording duration | ~20 minutes |
+| Mean logging interval | ~5.001 ms |
+| Complete GPIO-marked batches | 30 |
+| Missing measurement values | 0 |
+
+All 30 expected computation intervals were detected, with no missing values or timestamp discontinuities in the recorded CSV.
+
+### 3. Power Measurement Results
+
+The following values represent the mean power across five GPIO-marked batches for each condition.
+
+| CPU frequency | 32 × 32 (mW) | 64 × 64 (mW) |
+|---|---:|---:|
+| 80 MHz | 199.73 | 199.73 |
+| 160 MHz | 264.67 | 264.93 |
+| 240 MHz | 375.57 | 376.37 |
+
+**Key findings:**
+
+- Average power increased substantially with CPU frequency, approximately 200 mW at 80 MHz, 265 mW at 160 MHz, and 376 mW at 240 MHz.
+- Average power was nearly identical between the two matrix dimensions at each frequency.
+- The GPIO-observed batch durations ranged from approximately 11.01 to 33.22 seconds, consistent with Day 7 timing validation.
+- The results indicate that CPU frequency has a much stronger effect on average active power than matrix dimension under the tested workloads.
+
+### 4. Measurement Limitations
+
+The INA219 power logger successfully recorded all 30 computation intervals, but precise ESP32 execution times, per-trial checksums, and CPU frequency readbacks were not independently retained during the power measurements. Trial identification and frequency assignment were inferred from the predetermined execution sequence and GPIO marker durations, supported by the successful Day 7 benchmark validation.
+
+Consequently, the 30 trials are treated as provisionally validated rather than fully verified.
+
+Additionally, the INA219's approximately 8.52 ms nominal conversion cycle is longer than the 5 ms software logging interval. Consecutive CSV samples may therefore represent repeated or temporally averaged sensor measurements.
+
+### 5. Conclusion
+
+Day 8 successfully captured power-versus-time data for all 30 planned Part A trials covering the 32 × 32 and 64 × 64 matrix dimensions. The measurements demonstrated a consistent increase in active power with CPU frequency and minimal differences in mean power between matrix dimensions at a fixed frequency.
+
+The dataset provides the first half of the Part A power measurements for subsequent energy-consumption and energy-delay-product analysis, subject to the documented metadata and sensor-timing limitations.

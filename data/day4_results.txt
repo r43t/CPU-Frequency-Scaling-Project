@@ -1,0 +1,239 @@
+---- Opened the serial port COM7 ----
+
+ESP32 Day 4 Frequency Scaling and Timing
+
+=== Memory Information ===
+A allocation: 18432 bytes
+B allocation: 18432 bytes
+C allocation: 36864 bytes
+Total reserved matrix RAM: 73728 bytes
+Free internal 8-bit heap: 230040 bytes
+ESP32,IDENTITY,32,PASS,checksum=13,expected=13,elements=1024,mismatches=0
+ESP32,MIXED,32,PASS,checksum=4294965344,expected=4294965344,elements=1024,mismatches=0
+ESP32,IDENTITY,64,PASS,checksum=2,expected=2,elements=4096,mismatches=0
+ESP32,MIXED,64,PASS,checksum=4294966838,expected=4294966838,elements=4096,mismatches=0
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+Day 3 correctness checks: ALL PASSED
+I (6549) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+
+Empty harness at 80 MHz (microseconds):
+HARNESS,80,1,2
+HARNESS,80,2,1
+HARNESS,80,3,1
+HARNESS,80,4,1
+HARNESS,80,5,2
+HARNESS,80,6,2
+HARNESS,80,7,2
+HARNESS,80,8,1
+HARNESS,80,9,1
+HARNESS,80,10,1
+HARNESS,80,11,1
+HARNESS,80,12,1
+HARNESS,80,13,1
+HARNESS,80,14,1
+HARNESS,80,15,1
+HARNESS,80,16,1
+HARNESS,80,17,1
+HARNESS,80,18,1
+HARNESS,80,19,2
+HARNESS,80,20,2
+
+Matrix: 32 x 32 | CPU: 80 MHz | Active RAM: 8192 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 13396            | 4294965344   |
+| 2      | 13396            | 4294965344   |
+| 3      | 13396            | 4294965344   |
+| 4      | 13396            | 4294965344   |
+| 5      | 13396            | 4294965344   |
++--------+------------------+--------------+
+| Mean   | 13396.00         | -            |
+| Min    | 13396            | -            |
+| Max    | 13396            | -            |
++--------+------------------+--------------+
+Mean execution time: 13.3960 ms
+
+Matrix: 64 x 64 | CPU: 80 MHz | Active RAM: 32768 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 106118           | 4294966838   |
+| 2      | 106118           | 4294966838   |
+| 3      | 106118           | 4294966838   |
+| 4      | 106118           | 4294966838   |
+| 5      | 106118           | 4294966838   |
++--------+------------------+--------------+
+| Mean   | 106118.00        | -            |
+| Min    | 106118           | -            |
+| Max    | 106118           | -            |
++--------+------------------+--------------+
+Mean execution time: 106.1180 ms
+
+Matrix: 96 x 96 | CPU: 80 MHz | Active RAM: 73728 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 356890           | 4294939504   |
+| 2      | 356890           | 4294939504   |
+| 3      | 356890           | 4294939504   |
+| 4      | 356890           | 4294939504   |
+| 5      | 356890           | 4294939504   |
++--------+------------------+--------------+
+| Mean   | 356890.00        | -            |
+| Min    | 356890           | -            |
+| Max    | 356890           | -            |
++--------+------------------+--------------+
+Mean execution time: 356.8900 ms
+CPU,AFTER_BATCH,target=80,actual=80
+I (24129) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+
+Empty harness at 160 MHz (microseconds):
+HARNESS,160,1,0
+HARNESS,160,2,0
+HARNESS,160,3,0
+HARNESS,160,4,0
+HARNESS,160,5,0
+HARNESS,160,6,0
+HARNESS,160,7,0
+HARNESS,160,8,0
+HARNESS,160,9,0
+HARNESS,160,10,0
+HARNESS,160,11,0
+HARNESS,160,12,0
+HARNESS,160,13,0
+HARNESS,160,14,0
+HARNESS,160,15,0
+HARNESS,160,16,0
+HARNESS,160,17,0
+HARNESS,160,18,0
+HARNESS,160,19,0
+HARNESS,160,20,0
+
+Matrix: 32 x 32 | CPU: 160 MHz | Active RAM: 8192 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 6698             | 4294965344   |
+| 2      | 6690             | 4294965344   |
+| 3      | 6690             | 4294965344   |
+| 4      | 6690             | 4294965344   |
+| 5      | 6690             | 4294965344   |
++--------+------------------+--------------+
+| Mean   | 6691.60          | -            |
+| Min    | 6690             | -            |
+| Max    | 6698             | -            |
++--------+------------------+--------------+
+Mean execution time: 6.6916 ms
+
+Matrix: 64 x 64 | CPU: 160 MHz | Active RAM: 32768 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 53011            | 4294966838   |
+| 2      | 53011            | 4294966838   |
+| 3      | 53011            | 4294966838   |
+| 4      | 53011            | 4294966838   |
+| 5      | 53011            | 4294966838   |
++--------+------------------+--------------+
+| Mean   | 53011.00         | -            |
+| Min    | 53011            | -            |
+| Max    | 53011            | -            |
++--------+------------------+--------------+
+Mean execution time: 53.0110 ms
+
+Matrix: 96 x 96 | CPU: 160 MHz | Active RAM: 73728 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 178309           | 4294939504   |
+| 2      | 178308           | 4294939504   |
+| 3      | 178308           | 4294939504   |
+| 4      | 178308           | 4294939504   |
+| 5      | 178308           | 4294939504   |
++--------+------------------+--------------+
+| Mean   | 178308.20        | -            |
+| Min    | 178308           | -            |
+| Max    | 178309           | -            |
++--------+------------------+--------------+
+Mean execution time: 178.3082 ms
+CPU,AFTER_BATCH,target=160,actual=160
+I (40419) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+
+Empty harness at 240 MHz (microseconds):
+HARNESS,240,1,0
+HARNESS,240,2,1
+HARNESS,240,3,1
+HARNESS,240,4,1
+HARNESS,240,5,1
+HARNESS,240,6,1
+HARNESS,240,7,1
+HARNESS,240,8,0
+HARNESS,240,9,0
+HARNESS,240,10,0
+HARNESS,240,11,0
+HARNESS,240,12,0
+HARNESS,240,13,0
+HARNESS,240,14,1
+HARNESS,240,15,0
+HARNESS,240,16,0
+HARNESS,240,17,0
+HARNESS,240,18,0
+HARNESS,240,19,0
+HARNESS,240,20,0
+
+Matrix: 32 x 32 | CPU: 240 MHz | Active RAM: 8192 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 4466             | 4294965344   |
+| 2      | 4460             | 4294965344   |
+| 3      | 4460             | 4294965344   |
+| 4      | 4460             | 4294965344   |
+| 5      | 4460             | 4294965344   |
++--------+------------------+--------------+
+| Mean   | 4461.20          | -            |
+| Min    | 4460             | -            |
+| Max    | 4466             | -            |
++--------+------------------+--------------+
+Mean execution time: 4.4612 ms
+
+Matrix: 64 x 64 | CPU: 240 MHz | Active RAM: 32768 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 35330            | 4294966838   |
+| 2      | 35330            | 4294966838   |
+| 3      | 35330            | 4294966838   |
+| 4      | 35330            | 4294966838   |
+| 5      | 35330            | 4294966838   |
++--------+------------------+--------------+
+| Mean   | 35330.00         | -            |
+| Min    | 35330            | -            |
+| Max    | 35330            | -            |
++--------+------------------+--------------+
+Mean execution time: 35.3300 ms
+
+Matrix: 96 x 96 | CPU: 240 MHz | Active RAM: 73728 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 118840           | 4294939504   |
+| 2      | 118840           | 4294939504   |
+| 3      | 118840           | 4294939504   |
+| 4      | 118840           | 4294939504   |
+| 5      | 118840           | 4294939504   |
++--------+------------------+--------------+
+| Mean   | 118840.00        | -            |
+| Min    | 118840           | -            |
+| Max    | 118840           | -            |
++--------+------------------+--------------+
+Mean execution time: 118.8400 ms
+CPU,AFTER_BATCH,target=240,actual=240
+
+DAY4 COMPLETE: all frequency batches finished.

@@ -1,0 +1,88 @@
+---- Opened the serial port COM7 ----
+
+ESP32 Day 7 - Part A Batch Validation
+
+=== Memory Information ===
+A allocation: 18432 bytes
+B allocation: 18432 bytes
+C allocation: 36864 bytes
+Total reserved matrix RAM: 73728 bytes
+Free internal 8-bit heap: 230024 bytes
+ESP32,IDENTITY,32,PASS,checksum=13,expected=13,elements=1024,mismatches=0
+ESP32,MIXED,32,PASS,checksum=4294965344,expected=4294965344,elements=1024,mismatches=0
+ESP32,IDENTITY,64,PASS,checksum=2,expected=2,elements=4096,mismatches=0
+ESP32,MIXED,64,PASS,checksum=4294966838,expected=4294966838,elements=4096,mismatches=0
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+Correctness checks: ALL PASSED
+
+DAY 9 - PART A (96x96)
+ROUND_START,1
+I (11550) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=1,size=96,freq=80,R=94
+TRIAL_RESULT,round=1,size=96,freq=80,R=94,time_us=33548550,checksum=4294939504,expected=4294939504,status=PASS
+I (50460) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=1,size=96,freq=160,R=94
+TRIAL_RESULT,round=1,size=96,freq=160,R=94,time_us=16760776,checksum=4294939504,expected=4294939504,status=PASS
+I (72400) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=1,size=96,freq=240,R=94
+TRIAL_RESULT,round=1,size=96,freq=240,R=94,time_us=11170857,checksum=4294939504,expected=4294939504,status=PASS
+ROUND_START,2
+I (88690) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=2,size=96,freq=160,R=94
+TRIAL_RESULT,round=2,size=96,freq=160,R=94,time_us=16760777,checksum=4294939504,expected=4294939504,status=PASS
+I (110630) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=2,size=96,freq=240,R=94
+TRIAL_RESULT,round=2,size=96,freq=240,R=94,time_us=11170856,checksum=4294939504,expected=4294939504,status=PASS
+I (126920) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=2,size=96,freq=80,R=94
+TRIAL_RESULT,round=2,size=96,freq=80,R=94,time_us=33548546,checksum=4294939504,expected=4294939504,status=PASS
+ROUND_START,3
+I (165830) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=3,size=96,freq=240,R=94
+TRIAL_RESULT,round=3,size=96,freq=240,R=94,time_us=11170857,checksum=4294939504,expected=4294939504,status=PASS
+I (182120) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=3,size=96,freq=80,R=94
+TRIAL_RESULT,round=3,size=96,freq=80,R=94,time_us=33548546,checksum=4294939504,expected=4294939504,status=PASS
+I (221030) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=3,size=96,freq=160,R=94
+TRIAL_RESULT,round=3,size=96,freq=160,R=94,time_us=16760776,checksum=4294939504,expected=4294939504,status=PASS
+ROUND_START,4
+I (242970) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=4,size=96,freq=80,R=94
+TRIAL_RESULT,round=4,size=96,freq=80,R=94,time_us=33548546,checksum=4294939504,expected=4294939504,status=PASS
+I (281880) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=4,size=96,freq=160,R=94
+TRIAL_RESULT,round=4,size=96,freq=160,R=94,time_us=16760776,checksum=4294939504,expected=4294939504,status=PASS
+I (303820) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=4,size=96,freq=240,R=94
+TRIAL_RESULT,round=4,size=96,freq=240,R=94,time_us=11170847,checksum=4294939504,expected=4294939504,status=PASS
+ROUND_START,5
+I (320110) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=5,size=96,freq=160,R=94
+TRIAL_RESULT,round=5,size=96,freq=160,R=94,time_us=16760777,checksum=4294939504,expected=4294939504,status=PASS
+I (342050) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=5,size=96,freq=240,R=94
+TRIAL_RESULT,round=5,size=96,freq=240,R=94,time_us=11170847,checksum=4294939504,expected=4294939504,status=PASS
+I (358340) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=5,size=96,freq=80,R=94
+TRIAL_RESULT,round=5,size=96,freq=80,R=94,time_us=33548546,checksum=4294939504,expected=4294939504,status=PASS
+
+DAY 9 COLLECTION COMPLETE
+---- Closed the serial port COM7 ----

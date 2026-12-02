@@ -1,0 +1,403 @@
+# Day 4 — CPU Frequency Control and Execution-Time Characterization
+
+**Project:** Evaluating CPU Frequency Scaling for Energy-Efficient Embedded Computing  
+**Hardware:** ESP32-D0WD-V3 (Revision 3.1)  
+**Framework:** ESP-IDF 5.5.3  
+**Development Environment:** PlatformIO  
+**CPU Frequencies:** 80, 160, and 240 MHz  
+**Workload:** Integer matrix multiplication  
+**Matrix Dimensions:** 32×32, 64×64, and 96×96  
+**Trials:** Five per frequency–dimension combination
+
+---
+
+## 1. Objective
+
+The objective of Day 4 was to implement fixed CPU frequency control on the ESP32 and characterize the execution time of a deterministic matrix multiplication workload at three supported CPU frequencies: 80, 160, and 240 MHz.
+
+The experiment was designed to establish a reproducible execution-time baseline for subsequent power and energy measurements.
+
+The specific objectives were to:
+
+- Configure and verify the CPU operating frequency.
+- Prevent unintended dynamic frequency changes during active computation.
+- Maintain consistent workload and background conditions.
+- Measure execution time using the ESP-IDF high-resolution timer.
+- Implement a diagnostic GPIO signal identifying computation boundaries.
+- Characterize measurement overhead using an empty-harness test.
+- Confirm computational correctness across all frequencies.
+
+## 2. Experimental Methodology
+
+### 2.1 Hardware and Software Configuration
+
+The experiment was conducted using an ESP32-D0WD-V3 microcontroller, revision 3.1, running ESP-IDF version 5.5.3.
+
+The processor supports operating frequencies of 80, 160, and 240 MHz.
+
+Power-management support was enabled using `CONFIG_PM_ENABLE=y`.
+
+The `esp_pm_configure()` API was used to configure each frequency, with the minimum and maximum CPU frequencies set to the same value.
+
+For example, the 160 MHz configuration used:
+
+```c
+esp_pm_config_t config = {
+    .max_freq_mhz = 160,
+    .min_freq_mhz = 160,
+    .light_sleep_enable = false
+};
+```
+
+The following optional power-management features were left disabled:
+
+- Dynamic frequency scaling at startup.
+- Power-management lock profiling counters.
+- GPIO-based power-management debugging.
+
+Automatic light sleep was disabled throughout the experiment.
+
+The serial log confirmed successful frequency configuration and software readback at all three settings. Each frequency was also read back after its corresponding benchmark batch.
+
+### 2.2 Matrix Multiplication Workload
+
+The computational workload consisted of a conventional three-loop integer matrix multiplication algorithm, with loop ordering *i–j–k*.
+
+The matrices used the following data types:
+
+- Input matrix A: `int16_t`
+- Input matrix B: `int16_t`
+- Output matrix C: `int32_t`
+
+The tested dimensions were 32×32, 64×64, and 96×96.
+
+Input matrices were generated deterministically using a fixed pseudo-random seed of 12345, ensuring identical input data across experimental configurations.
+
+Matrix initialization was performed before each timed trial. Checksums, correctness checks, and serial output were performed outside the timed computation interval.
+
+**Matrix memory requirements**
+
+| Dimension | Active matrix storage |
+|---|---:|
+| 32×32 | 8,192 bytes |
+| 64×64 | 32,768 bytes |
+| 96×96 | 73,728 bytes |
+
+The statically allocated matrix storage totaled 73,728 bytes.
+
+This storage remained allocated throughout the experiment, while only the selected matrix dimensions were processed during each trial.
+
+### 2.3 Execution-Time Measurement
+
+Execution time was measured using `esp_timer_get_time()`, which returns elapsed time in microseconds.
+
+Each trial followed this sequence:
+
+1. Initialize the input and output matrices.
+2. Set the diagnostic GPIO HIGH.
+3. Record the starting timestamp.
+4. Execute `matrix_multiply(n)`.
+5. Record the ending timestamp.
+6. Set the diagnostic GPIO LOW.
+7. Calculate the elapsed time.
+8. Verify and record the output checksum.
+
+Execution time was calculated as:
+
+\[
+t_{\mathrm{exec}}=t_{\mathrm{end}}-t_{\mathrm{start}}
+\]
+
+Five trials were conducted for each matrix dimension at each CPU frequency, producing 45 execution-time measurements.
+
+The diagnostic GPIO was configured to indicate the active computation window. Its software transitions bracketed the timer interval, but the electrical waveform was not independently verified during Day 4.
+
+### 2.4 Experimental Controls
+
+The experiment maintained the same matrix multiplication implementation, deterministic inputs, matrix dimensions, and trial counts across all frequency configurations.
+
+The benchmark did not intentionally initialize Wi-Fi or Bluetooth, and no additional application workload was introduced.
+
+A one-second FreeRTOS delay separated consecutive benchmark trials.
+
+The minimum and maximum configured CPU frequencies were set equal to avoid ordinary dynamic frequency scaling during the computational workload.
+
+Although the application controlled these conditions, FreeRTOS scheduling and system-level activity could still contribute to timing variation.
+
+## 3. Experimental Results
+
+### 3.1 Mean Execution Time
+
+The mean execution times obtained from five trials per configuration are summarized below.
+
+| Matrix dimension | 80 MHz (ms) | 160 MHz (ms) | 240 MHz (ms) |
+|---|---:|---:|---:|
+| 32×32 | 13.3960 | 6.6916 | 4.4612 |
+| 64×64 | 106.1180 | 53.0110 | 35.3300 |
+| 96×96 | 356.8900 | 178.3082 | 118.8400 |
+
+Execution time decreased consistently with increasing CPU frequency for every matrix dimension.
+
+At 80 MHz, the 96×96 workload required approximately 356.89 ms, compared with 118.84 ms at 240 MHz.
+
+The 240 MHz configuration therefore completed this workload approximately three times faster than the 80 MHz configuration.
+
+### 3.2 Trial-to-Trial Variation
+
+The observed minimum and maximum execution times were:
+
+| Frequency | Dimension | Minimum (µs) | Maximum (µs) | Range (µs) |
+|---|---|---:|---:|---:|
+| 80 MHz | 32×32 | 13,396 | 13,396 | 0 |
+| 80 MHz | 64×64 | 106,118 | 106,118 | 0 |
+| 80 MHz | 96×96 | 356,890 | 356,890 | 0 |
+| 160 MHz | 32×32 | 6,690 | 6,698 | 8 |
+| 160 MHz | 64×64 | 53,011 | 53,011 | 0 |
+| 160 MHz | 96×96 | 178,308 | 178,309 | 1 |
+| 240 MHz | 32×32 | 4,460 | 4,466 | 6 |
+| 240 MHz | 64×64 | 35,330 | 35,330 | 0 |
+| 240 MHz | 96×96 | 118,840 | 118,840 | 0 |
+
+The measured execution times showed very low trial-to-trial variation.
+
+In seven of the nine frequency–dimension combinations, all five trials produced identical elapsed times at the timer's microsecond resolution.
+
+The largest observed range was 8 µs for the 32×32 matrix at 160 MHz.
+
+These results demonstrate highly repeatable reported runtimes under the tested conditions. However, identical microsecond measurements do not necessarily imply identical CPU-cycle counts or the complete absence of interrupts and scheduling activity.
+
+The measurement resolution limits the ability to observe very small timing differences.
+
+## 4. Frequency-Scaling Analysis
+
+### 4.1 Ideal Inverse-Frequency Model
+
+For a CPU-bound workload requiring approximately the same number of clock cycles at different CPU frequencies, execution time is expected to scale inversely with frequency.
+
+The ideal relationship is:
+
+\[
+t(f)=\frac{N_{\mathrm{cycles}}}{f}
+\]
+
+where:
+
+- \(t(f)\) is execution time.
+- \(N_{\mathrm{cycles}}\) is the required number of CPU cycles.
+- \(f\) is the CPU operating frequency.
+
+For two frequency configurations:
+
+\[
+\frac{t_1}{t_2}=\frac{f_2}{f_1}
+\]
+
+Therefore, ideal scaling predicts:
+
+- 80 → 160 MHz: 2.0× speedup.
+- 160 → 240 MHz: 1.5× speedup.
+- 80 → 240 MHz: 3.0× speedup.
+
+### 4.2 Measured Speedup
+
+Measured speedup was calculated using:
+
+\[
+S=\frac{t_{\mathrm{lower\ frequency}}}
+{t_{\mathrm{higher\ frequency}}}
+\]
+
+| Matrix | 80→160 MHz | 160→240 MHz | 80→240 MHz |
+|---|---:|---:|---:|
+| 32×32 | 2.0019× | 1.5000× | 3.0028× |
+| 64×64 | 2.0018× | 1.5005× | 3.0036× |
+| 96×96 | 2.0015× | 1.5004× | 3.0031× |
+| Ideal | 2.0000× | 1.5000× | 3.0000× |
+
+The observed speedups were extremely close to ideal inverse-frequency scaling.
+
+### 4.3 Percentage Deviation From Ideal Scaling
+
+The percentage deviation of measured speedup from ideal speedup was calculated as:
+
+\[
+\delta_S=
+\frac{S_{\mathrm{measured}}-S_{\mathrm{ideal}}}
+{S_{\mathrm{ideal}}}\times100\%
+\]
+
+For the 80→160 MHz transition:
+
+| Matrix | Speedup deviation |
+|---|---:|
+| 32×32 | +0.096% |
+| 64×64 | +0.091% |
+| 96×96 | +0.077% |
+
+All three configurations deviated from ideal speedup by less than 0.1%.
+
+The small departures may reflect differences in instruction execution, memory subsystem behavior, measurement quantization, or system activity. However, the available measurements do not isolate the contribution of these factors.
+
+Therefore, no single cause can be established from Day 4 timing data alone.
+
+### 4.4 Interpretation
+
+The near-ideal frequency scaling suggests that the workload's observed execution time was strongly governed by CPU clock frequency.
+
+The results are consistent with a relatively stable effective computational workload across the three frequency configurations.
+
+In particular, increasing the CPU frequency by a factor of three, from 80 to 240 MHz, reduced measured execution time by approximately the same factor.
+
+This suggests that frequency-dependent CPU execution dominated the observed timing behavior.
+
+However, execution-time scaling alone cannot establish the number of retired instructions, actual CPU-cycle counts, cache-miss rates, or memory-bandwidth utilization.
+
+Additional measurements would be required to identify these effects independently.
+
+## 5. Empty-Harness Timing Analysis
+
+An empty-harness experiment was performed to characterize software measurement overhead without executing matrix multiplication.
+
+Twenty measurements were collected at each CPU frequency.
+
+The measurements retained the timestamp calls and GPIO transitions used in the normal benchmark, but omitted the multiplication kernel.
+
+### 5.1 Results
+
+| CPU frequency | Mean measured overhead | Minimum | Maximum |
+|---|---:|---:|---:|
+| 80 MHz | 1.30 µs | 1 µs | 2 µs |
+| 160 MHz | 0.00 µs | 0 µs | 0 µs |
+| 240 MHz | 0.35 µs | 0 µs | 1 µs |
+
+The empty-harness measurements were very small relative to the execution times of the matrix multiplication workload.
+
+The zero-microsecond readings at 160 and 240 MHz do not imply that the measurement operations required zero CPU cycles.
+
+Rather, the interval between timestamp readings was sometimes shorter than the timer's effective reporting resolution.
+
+Because the diagnostic GPIO transitions occurred outside the timestamp interval, their complete execution overhead was not included in the empty-harness elapsed time.
+
+### 5.2 Measurement Significance
+
+The smallest measured matrix multiplication runtime was approximately 4,461.2 µs, while the largest empty-harness reading was 2 µs.
+
+Therefore, the observed empty-harness time was negligible relative to the computational workload.
+
+The raw execution times were retained without subtraction of empty-harness overhead.
+
+This avoids introducing artificial precision from correcting measurements using overhead values close to the timer's resolution.
+
+## 6. Computational Correctness
+
+The Day 3 reference validation tests were repeated successfully before the Day 4 frequency-scaling benchmarks.
+
+Both identity-matrix and mixed-sign matrix tests passed for all three dimensions.
+
+The benchmark then confirmed consistent output checksums across all CPU frequencies.
+
+| Dimension | Expected checksum | Observed checksum | Result |
+|---|---:|---:|---|
+| 32×32 | 4294965344 | 4294965344 | PASS |
+| 64×64 | 4294966838 | 4294966838 | PASS |
+| 96×96 | 4294939504 | 4294939504 | PASS |
+
+All 45 timed benchmark trials produced the expected checksums.
+
+These results confirm that the tested frequency configurations preserved the numerical results of the deterministic integer matrix multiplication workload.
+
+The previous reference validation also compared output elements against independently calculated expected values.
+
+## 7. CPU Frequency Verification
+
+The ESP-IDF power-management configuration successfully selected all three requested CPU frequencies.
+
+The reported frequency readbacks were:
+
+| Requested frequency | Before benchmark | After benchmark |
+|---|---:|---:|
+| 80 MHz | 80 MHz | 80 MHz |
+| 160 MHz | 160 MHz | 160 MHz |
+| 240 MHz | 240 MHz | 240 MHz |
+
+Automatic light sleep remained disabled.
+
+The matching before-and-after readbacks indicate that the requested CPU frequency configurations were applied successfully and remained in place at the recorded observation points.
+
+The measurements do not independently verify instantaneous CPU frequency throughout each computation interval. Such verification would require additional instrumentation or tracing.
+
+## 8. Experimental Limitations
+
+Several limitations must be considered when interpreting Day 4 results.
+
+**Timer resolution:** Execution times were measured in integer microseconds, limiting visibility into sub-microsecond variations.
+
+**Scheduling and interrupts:** FreeRTOS and system interrupts may still execute during the experiment. Application-level frequency configuration does not eliminate these effects.
+
+**Frequency verification:** CPU frequency was checked through software readback rather than an independent hardware clock measurement.
+
+**GPIO instrumentation:** The diagnostic GPIO was configured in software to mark computation boundaries, but the waveform was not independently observed during Day 4.
+
+**Limited repetitions:** Five trials per configuration provide an initial repeatability assessment but do not fully characterize long-term timing variation or changing environmental conditions.
+
+**Sequential test ordering:** Measurements were collected in ascending frequency order. Thermal drift or other time-dependent effects were not independently controlled by randomized test ordering.
+
+**Energy measurements:** No direct active-power or energy measurements were collected during Day 4. Therefore, the data cannot establish which CPU frequency minimizes energy consumption or energy-delay product.
+
+## 9. Implications for Subsequent Experiments
+
+Day 4 establishes the execution-time reference needed for the project's power and energy analysis.
+
+The following quantities can be calculated once appropriate power measurements are available.
+
+**Active job energy:**
+
+\[
+E_{\mathrm{job}}=\overline{P}_{\mathrm{active}}
+\times t_{\mathrm{exec}}
+\]
+
+**Energy-delay product:**
+
+\[
+EDP=E_{\mathrm{job}}\times t_{\mathrm{exec}}
+\]
+
+Higher CPU frequencies significantly reduce execution time, but their effects on power consumption remain unmeasured at this stage.
+
+A faster computation does not necessarily consume less energy, because active power may increase with frequency.
+
+The optimal configuration for minimum execution time may therefore differ from the configuration for minimum active energy, minimum EDP, or minimum periodic energy.
+
+The measured execution times can also be used to evaluate whether each workload satisfies a required completion deadline.
+
+For the later periodic workload experiment, the total energy per period will additionally depend on the waiting or sleeping state following each job.
+
+## 10. Conclusion
+
+Day 4 successfully established fixed-frequency execution-time measurements for deterministic integer matrix multiplication on the ESP32-D0WD-V3.
+
+The processor was configured at 80, 160, and 240 MHz, with matching software frequency readbacks before and after each benchmark batch.
+
+All 45 timed matrix multiplication trials completed successfully and produced the expected checksums.
+
+Execution time decreased almost inversely with CPU frequency, with measured speedups closely matching the ideal scaling factors of 2.0×, 1.5×, and 3.0×.
+
+Trial-to-trial variation was very small, and empty-harness timing overhead was negligible relative to the computational workload.
+
+These findings provide a reproducible timing baseline for subsequent active-power, job-energy, energy-delay-product, and periodic-energy investigations.
+
+**Day 4 status: Completed, with external GPIO waveform verification deferred to the hardware power-measurement stage.**
+
+---
+
+## 11. Data and Evidence Preserved
+
+- Day 4 ESP32 firmware source code.
+- PlatformIO and ESP-IDF configuration.
+- Original Day 4 serial output.
+- All 45 execution-time measurements.
+- All 60 empty-harness measurements.
+- CPU frequency readbacks.
+- Reference checksums and correctness results.
+- GPIO diagnostic pin configuration.

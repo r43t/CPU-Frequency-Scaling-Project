@@ -1,0 +1,19 @@
+### Day 9 — Part A Completion and Energy Analysis
+
+Fifteen additional measurement trials were collected for 96 × 96 matrix multiplication at 80, 160, and 240 MHz, completing the planned 45-trial Part A dataset. An initial recording with invalid zero-current measurements was excluded and replaced.
+
+Python-based analysis identified all 45 GPIO-marked computation intervals and integrated the measured power traces to estimate batch energy, mean active power, energy per kernel, energy-delay product (EDP), and throughput. Means, sample standard deviations, and ranges were calculated across five trials per condition.
+
+**Key results**
+
+| Matrix | Energy/kernel at 80 MHz | Energy/kernel at 240 MHz | Reduction |
+|---|---:|---:|---:|
+| 32 × 32 | 2.677 mJ | 1.676 mJ | 37.4% |
+| 64 × 64 | 21.194 mJ | 13.300 mJ | 37.2% |
+| 96 × 96 | 72.120 mJ | 45.618 mJ | 36.7% |
+
+Mean active power increased with CPU frequency, while energy per kernel and EDP decreased for all three matrix dimensions. Among the evaluated frequencies, 240 MHz minimized both active energy and EDP.
+
+The analysis demonstrated that lower instantaneous power does not necessarily correspond to lower energy consumption, as longer execution times can offset power savings.
+
+**Limitations:** Although all 45 measurement windows passed automated sensor-data checks, per-trial ESP32 execution metadata was not independently captured. Energy estimates are subject to INA219 averaging, calibration uncertainty, and GPIO boundary-timing uncertainty. Reported standard deviations characterize trial-to-trial variability rather than absolute instrument accuracy.

@@ -1,0 +1,16 @@
+serial output of data analysis day 12
+
+Validated 18 CSVs; 20 complete job pulses per trial.
+Energy uses recorded Seeeduino timestamps (no clock-rate correction).
+     policy  frequency_mhz  trials  mean_window_energy_j  sd_window_energy_j  mean_energy_per_period_mj  sd_energy_per_period_mj  mean_power_mw  mean_observed_duration_s
+      AWAKE             80       3               10.6342              0.0215                   531.7091                   1.0739       177.2360                   60.0001
+      AWAKE            160       3               12.4366              0.0088                   621.8324                   0.4422       207.2794                   59.9994
+      AWAKE            240       3               16.4366              0.0465                   821.8276                   2.3244       273.9424                   60.0000
+LIGHT_SLEEP             80       3                6.0769              0.0225                   303.8458                   1.1263       101.4186                   59.9191
+LIGHT_SLEEP            160       3                5.1053              0.0054                   255.2629                   0.2704        85.2521                   59.8843
+LIGHT_SLEEP            240       3                5.1268              0.0040                   256.3381                   0.1982        85.6793                   59.8367
+
+Saved: ..\data\day12_analysis\part_b_trial_energy.csv
+Saved: ..\data\day12_analysis\part_b_energy_summary.csv
+NOTE: Match trial identities/checksums/deadlines/wake results to NVS report separately.
+Boundary sensitivity is NOT total accuracy uncertainty; INA219 calibration is unverified.

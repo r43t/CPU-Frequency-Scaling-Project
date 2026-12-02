@@ -1,0 +1,29 @@
+Part A provisional figures (each point is mean ± sample SD over 5 trials).
+Frequency inferred from trial ordering; kernel time is power-marker-derived.
+Energy and EDP are estimated from the power measurements.
+These plots are not independently validated by CPU readback, checksum or ESP32 timing logs.
+
+part_a_execution_time_32x32.png
+part_a_execution_time_32x32.pdf
+part_a_active_power_32x32.png
+part_a_active_power_32x32.pdf
+part_a_active_energy_32x32.png
+part_a_active_energy_32x32.pdf
+part_a_edp_32x32.png
+part_a_edp_32x32.pdf
+part_a_execution_time_64x64.png
+part_a_execution_time_64x64.pdf
+part_a_active_power_64x64.png
+part_a_active_power_64x64.pdf
+part_a_active_energy_64x64.png
+part_a_active_energy_64x64.pdf
+part_a_edp_64x64.png
+part_a_edp_64x64.pdf
+part_a_execution_time_96x96.png
+part_a_execution_time_96x96.pdf
+part_a_active_power_96x96.png
+part_a_active_power_96x96.pdf
+part_a_active_energy_96x96.png
+part_a_active_energy_96x96.pdf
+part_a_edp_96x96.png
+part_a_edp_96x96.pdf

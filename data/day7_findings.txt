@@ -1,0 +1,18 @@
+### Day 7 — Part A Pilot and Batch-Size Selection
+
+Short pilot measurements were conducted for 32 × 32, 64 × 64, and 96 × 96 matrix multiplication at 80, 160, and 240 MHz. A fixed repetition count (R) was selected for each matrix dimension using its fastest measured execution time, with a 10% safety margin above the required 10-second batch duration.
+
+| Matrix size | Selected R | Minimum validated batch duration |
+|---|---:|---:|
+| 32 × 32 | 2,467 | 11.008 s |
+| 64 × 64 | 313 | 11.059 s |
+| 96 × 96 | 94 | 11.171 s |
+
+All nine full-length batches completed successfully. Execution times closely matched the short-pilot estimates, and all checksums were correct. The shortest batch exceeded 10 seconds and spanned approximately 1,292 nominal INA219 conversion cycles, comfortably exceeding the required 20 independent updates.
+
+Each measurement batch included one untimed warm-up multiplication, with matrix initialization, checksum verification, and serial output excluded from the active measurement interval. The selected repetition counts were frozen for all subsequent Part A measurements.
+
+Day 7 outcome: Your Part A measurement parameters are fixed 
+and reproducible. You can proceed to the full power and 
+energy acquisition stage using R = {2467, 313, 94} without 
+recalculating batch sizes.

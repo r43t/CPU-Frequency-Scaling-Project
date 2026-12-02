@@ -1,0 +1,26 @@
+---- Opened the serial port COM7 ----
+
+ESP32 Day 10 - Part B Timing Pilot
+
+=== Memory Information ===
+A allocation: 18432 bytes
+B allocation: 18432 bytes
+C allocation: 36864 bytes
+Total reserved matrix RAM: 73728 bytes
+Free internal 8-bit heap: 230024 bytes
+ESP32,IDENTITY,32,PASS,checksum=13,expected=13,elements=1024,mismatches=0
+ESP32,MIXED,32,PASS,checksum=4294965344,expected=4294965344,elements=1024,mismatches=0
+ESP32,IDENTITY,64,PASS,checksum=2,expected=2,elements=4096,mismatches=0
+ESP32,MIXED,64,PASS,checksum=4294966838,expected=4294966838,elements=4096,mismatches=0
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+Correctness checks: ALL PASSED
+
+DAY 10 - PART B TIMING PILOT
+I (6550) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+PILOT,64,80,10,1061106,106110.600,4294966838
+
+DAY 10 TIMING PILOT COMPLETE
+---- Closed the serial port COM7 ----

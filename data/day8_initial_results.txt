@@ -1,0 +1,122 @@
+---- Opened the serial port COM7 ----
+
+ESP32 Day 7 - Part A Batch Validation
+
+=== Memory Information ===
+A allocation: 18432 bytes
+B allocation: 18432 bytes
+C allocation: 36864 bytes
+Total reserved matrix RAM: 73728 bytes
+Free internal 8-bit heap: 230024 bytes
+ESP32,IDENTITY,32,PASS,checksum=13,expected=13,elements=1024,mismatches=0
+ESP32,MIXED,32,PASS,checksum=4294965344,expected=4294965344,elements=1024,mismatches=0
+ESP32,IDENTITY,64,PASS,checksum=2,expected=2,elements=4096,mismatches=0
+ESP32,MIXED,64,PASS,checksum=4294966838,expected=4294966838,elements=4096,mismatches=0
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+Correctness checks: ALL PASSED
+
+DAY 8 - PART A DATA COLLECTION
+
+ROUND_START,1
+I (11550) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=1,size=32,freq=80,R=2467
+TRIAL_RESULT,round=1,size=32,freq=80,R=2467,time_us=33060931,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=1,size=64,freq=80,R=313
+TRIAL_RESULT,round=1,size=64,freq=80,R=313,time_us=33212634,checksum=4294966838,expected=4294966838,status=PASS
+I (85940) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=1,size=32,freq=160,R=2467
+TRIAL_RESULT,round=1,size=32,freq=160,R=2467,time_us=16516936,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=1,size=64,freq=160,R=313
+TRIAL_RESULT,round=1,size=64,freq=160,R=313,time_us=16592955,checksum=4294966838,expected=4294966838,status=PASS
+I (127090) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=1,size=32,freq=240,R=2467
+TRIAL_RESULT,round=1,size=32,freq=240,R=2467,time_us=11008247,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=1,size=64,freq=240,R=313
+TRIAL_RESULT,round=1,size=64,freq=240,R=313,time_us=11059002,checksum=4294966838,expected=4294966838,status=PASS
+
+ROUND_START,2
+I (157170) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=2,size=32,freq=160,R=2467
+TRIAL_RESULT,round=2,size=32,freq=160,R=2467,time_us=16516944,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=2,size=64,freq=160,R=313
+TRIAL_RESULT,round=2,size=64,freq=160,R=313,time_us=16592950,checksum=4294966838,expected=4294966838,status=PASS
+I (198320) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=2,size=32,freq=240,R=2467
+TRIAL_RESULT,round=2,size=32,freq=240,R=2467,time_us=11008247,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=2,size=64,freq=240,R=313
+TRIAL_RESULT,round=2,size=64,freq=240,R=313,time_us=11059002,checksum=4294966838,expected=4294966838,status=PASS
+I (228400) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=2,size=32,freq=80,R=2467
+TRIAL_RESULT,round=2,size=32,freq=80,R=2467,time_us=33060930,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=2,size=64,freq=80,R=313
+TRIAL_RESULT,round=2,size=64,freq=80,R=313,time_us=33212634,checksum=4294966838,expected=4294966838,status=PASS
+
+ROUND_START,3
+I (302790) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=3,size=32,freq=240,R=2467
+TRIAL_RESULT,round=3,size=32,freq=240,R=2467,time_us=11008248,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=3,size=64,freq=240,R=313
+TRIAL_RESULT,round=3,size=64,freq=240,R=313,time_us=11059003,checksum=4294966838,expected=4294966838,status=PASS
+I (332870) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=3,size=32,freq=80,R=2467
+TRIAL_RESULT,round=3,size=32,freq=80,R=2467,time_us=33060929,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=3,size=64,freq=80,R=313
+TRIAL_RESULT,round=3,size=64,freq=80,R=313,time_us=33212634,checksum=4294966838,expected=4294966838,status=PASS
+I (407260) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=3,size=32,freq=160,R=2467
+TRIAL_RESULT,round=3,size=32,freq=160,R=2467,time_us=16516936,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=3,size=64,freq=160,R=313
+TRIAL_RESULT,round=3,size=64,freq=160,R=313,time_us=16592955,checksum=4294966838,expected=4294966838,status=PASS
+
+ROUND_START,4
+I (448410) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=4,size=32,freq=80,R=2467
+TRIAL_RESULT,round=4,size=32,freq=80,R=2467,time_us=33060930,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=4,size=64,freq=80,R=313
+TRIAL_RESULT,round=4,size=64,freq=80,R=313,time_us=33212634,checksum=4294966838,expected=4294966838,status=PASS
+I (522800) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=4,size=32,freq=160,R=2467
+TRIAL_RESULT,round=4,size=32,freq=160,R=2467,time_us=16516936,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=4,size=64,freq=160,R=313
+TRIAL_RESULT,round=4,size=64,freq=160,R=313,time_us=16592955,checksum=4294966838,expected=4294966838,status=PASS
+I (563950) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=4,size=32,freq=240,R=2467
+TRIAL_RESULT,round=4,size=32,freq=240,R=2467,time_us=11008247,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=4,size=64,freq=240,R=313
+TRIAL_RESULT,round=4,size=64,freq=240,R=313,time_us=11059002,checksum=4294966838,expected=4294966838,status=PASS
+
+ROUND_START,5
+I (594030) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+TRIAL_START,round=5,size=32,freq=160,R=2467
+TRIAL_RESULT,round=5,size=32,freq=160,R=2467,time_us=16516944,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=5,size=64,freq=160,R=313
+TRIAL_RESULT,round=5,size=64,freq=160,R=313,time_us=16592949,checksum=4294966838,expected=4294966838,status=PASS
+I (635180) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+TRIAL_START,round=5,size=32,freq=240,R=2467
+TRIAL_RESULT,round=5,size=32,freq=240,R=2467,time_us=11008247,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=5,size=64,freq=240,R=313
+TRIAL_RESULT,round=5,size=64,freq=240,R=313,time_us=11059002,checksum=4294966838,expected=4294966838,status=PASS
+I (665260) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+TRIAL_START,round=5,size=32,freq=80,R=2467
+TRIAL_RESULT,round=5,size=32,freq=80,R=2467,time_us=33060929,checksum=4294965344,expected=4294965344,status=PASS
+TRIAL_START,round=5,size=64,freq=80,R=313
+TRIAL_RESULT,round=5,size=64,freq=80,R=313,time_us=33212634,checksum=4294966838,expected=4294966838,status=PASS
+
+DAY 8 COLLECTION COMPLETE

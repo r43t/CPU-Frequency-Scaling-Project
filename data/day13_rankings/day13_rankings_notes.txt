@@ -1,0 +1,34 @@
+DAY 13 RANKINGS — reproducible analysis
+
+PART A: provisional power-trace-based timing, energy and EDP estimates.
+Ideal time at f = mean estimated time at 80MHz × (80/f).
+EDP values are means of per-trial energy × time, not products of means.
+Timing deviation = 100 × (observed / ideal - 1); positive means slower than ideal.
+
+Matrix 32×32:
+  80 MHz: time 13.40139ms, ideal 13.40139ms, observed speedup 1.0000x, deviation +0.000%, energy 2.67668mJ, EDP 35.87125mJ·ms
+  160 MHz: time 6.69498ms, ideal 6.70069ms, observed speedup 2.0017x, deviation -0.085%, energy 1.77205mJ, EDP 11.86388mJ·ms
+  240 MHz: time 4.46196ms, ideal 4.46713ms, observed speedup 3.0035x, deviation -0.116%, energy 1.67585mJ, EDP 7.47759mJ·ms
+  Lowest estimated active energy: 240 MHz; lowest estimated EDP: 240 MHz.
+
+Matrix 64×64:
+  80 MHz: time 106.11563ms, ideal 106.11563ms, observed speedup 1.0000x, deviation +0.000%, energy 21.19431mJ, EDP 2249.04789mJ·ms
+  160 MHz: time 53.01121ms, ideal 53.05782ms, observed speedup 2.0018x, deviation -0.088%, energy 14.04453mJ, EDP 744.51769mJ·ms
+  240 MHz: time 35.33450ms, ideal 35.37188ms, observed speedup 3.0032x, deviation -0.106%, energy 13.29972mJ, EDP 469.93873mJ·ms
+  Lowest estimated active energy: 240 MHz; lowest estimated EDP: 240 MHz.
+
+Matrix 96×96:
+  80 MHz: time 356.89525ms, ideal 356.89525ms, observed speedup 1.0000x, deviation +0.000%, energy 72.11996mJ, EDP 25739.27023mJ·ms
+  160 MHz: time 178.29311ms, ideal 178.44763ms, observed speedup 2.0017x, deviation -0.087%, energy 47.92306mJ, EDP 8544.35255mJ·ms
+  240 MHz: time 118.83769ms, ideal 118.96508ms, observed speedup 3.0032x, deviation -0.107%, energy 45.61848mJ, EDP 5421.19457mJ·ms
+  Lowest estimated active energy: 240 MHz; lowest estimated EDP: 240 MHz.
+
+PART B: mean energy per 3-second period, 20 periods per ~60-second observation; electrical system energy not core-only energy.
+  Rank 1: LIGHT_SLEEP at 160 MHz: 255.2629±0.2704 mJ per period (SD, n=3)
+  Rank 2: LIGHT_SLEEP at 240 MHz: 256.3381±0.1982 mJ per period (SD, n=3)
+  Rank 3: LIGHT_SLEEP at 80 MHz: 303.8458±1.1263 mJ per period (SD, n=3)
+  Rank 4: AWAKE at 80 MHz: 531.7091±1.0739 mJ per period (SD, n=3)
+  Rank 5: AWAKE at 160 MHz: 621.8324±0.4422 mJ per period (SD, n=3)
+  Rank 6: AWAKE at 240 MHz: 821.8276±2.3244 mJ per period (SD, n=3)
+
+LIMITATIONS: A status PROVISIONAL; 80/160/240 MHz Part A assigned by experiment manifest rather than CPU readback; Part B Seeeduino clock uncalibrated; INA219 calibration uncertainty unquantified.

@@ -1,0 +1,228 @@
+NVS Report
+
+(esp32) PS D:\Projects\enpm818L\final_project\scripts> python capture_part_b.py --port COM12 --output ../data/day12_official_run1 --windows 18
+Configured to capture 18 windows.
+Waiting for GPIO26 LOW...
+Start the ESP32 after this message.
+
+CAPTURE 1/18: AWAKE, 80 MHz, trial 1
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_80MHz_trial1.csv
+Samples: 11999
+Job starts: 20
+Duration: 60.004 s
+Nonzero power samples: 11999
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 2/18: AWAKE, 80 MHz, trial 2
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_80MHz_trial2.csv
+Samples: 11998
+Job starts: 20
+Duration: 59.999 s
+Nonzero power samples: 11998
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 3/18: AWAKE, 80 MHz, trial 3
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_80MHz_trial3.csv
+Samples: 11998
+Job starts: 20
+Duration: 59.999 s
+Nonzero power samples: 11998
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 4/18: AWAKE, 160 MHz, trial 1
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_160MHz_trial1.csv
+Samples: 11998
+Job starts: 20
+Duration: 59.999 s
+Nonzero power samples: 11998
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 5/18: AWAKE, 160 MHz, trial 2
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_160MHz_trial2.csv
+Samples: 11998
+Job starts: 20
+Duration: 59.999 s
+Nonzero power samples: 11998
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 6/18: AWAKE, 160 MHz, trial 3
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_160MHz_trial3.csv
+Samples: 11998
+Job starts: 20
+Duration: 60.000 s
+Nonzero power samples: 11998
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 7/18: AWAKE, 240 MHz, trial 1
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_240MHz_trial1.csv
+Samples: 11998
+Job starts: 20
+Duration: 59.999 s
+Nonzero power samples: 11998
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 8/18: AWAKE, 240 MHz, trial 2
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_240MHz_trial2.csv
+Samples: 11999
+Job starts: 20
+Duration: 60.004 s
+Nonzero power samples: 11999
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 9/18: AWAKE, 240 MHz, trial 3
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_awake_240MHz_trial3.csv
+Samples: 11998
+Job starts: 20
+Duration: 59.999 s
+Nonzero power samples: 11998
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 10/18: LIGHT_SLEEP, 80 MHz, trial 1
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_80MHz_trial1.csv
+Samples: 11981
+Job starts: 20
+Duration: 59.914 s
+Nonzero power samples: 11981
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 11/18: LIGHT_SLEEP, 80 MHz, trial 2
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_80MHz_trial2.csv
+Samples: 11982
+Job starts: 20
+Duration: 59.919 s
+Nonzero power samples: 11982
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 12/18: LIGHT_SLEEP, 80 MHz, trial 3
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_80MHz_trial3.csv
+Samples: 11983
+Job starts: 20
+Duration: 59.924 s
+Nonzero power samples: 11983
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 13/18: LIGHT_SLEEP, 160 MHz, trial 1
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_160MHz_trial1.csv
+Samples: 11975
+Job starts: 20
+Duration: 59.884 s
+Nonzero power samples: 11975
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 14/18: LIGHT_SLEEP, 160 MHz, trial 2
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_160MHz_trial2.csv
+Samples: 11976
+Job starts: 20
+Duration: 59.889 s
+Nonzero power samples: 11976
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 15/18: LIGHT_SLEEP, 160 MHz, trial 3
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_160MHz_trial3.csv
+Samples: 11974
+Job starts: 20
+Duration: 59.879 s
+Nonzero power samples: 11974
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 16/18: LIGHT_SLEEP, 240 MHz, trial 1
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_240MHz_trial1.csv
+Samples: 11966
+Job starts: 20
+Duration: 59.839 s
+Nonzero power samples: 11966
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 17/18: LIGHT_SLEEP, 240 MHz, trial 2
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_240MHz_trial2.csv
+Samples: 11965
+Job starts: 20
+Duration: 59.834 s
+Nonzero power samples: 11965
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+CAPTURE 18/18: LIGHT_SLEEP, 240 MHz, trial 3
+Window detected. Recording...
+Window end detected.
+Saved: ..\data\day12_official_run1\partB_light_sleep_240MHz_trial3.csv
+Samples: 11967
+Job starts: 20
+Duration: 59.844 s
+Nonzero power samples: 11967
+Rejected rows: 0
+Complete: True
+Preliminary result: PASS
+
+PART B MULTI-WINDOW CAPTURE SUMMARY
+Windows requested: 18
+Windows captured: 18
+Preliminary passes: 18
+All requested windows passed preliminary checks.

@@ -1,0 +1,69 @@
+ESP32 Day 3 Reference Validation
+CPU frequency: 160 MHz
+
+=== Memory Information ===
+A allocation: 18432 bytes
+B allocation: 18432 bytes
+C allocation: 36864 bytes
+Total reserved matrix RAM: 73728 bytes
+Free internal 8-bit heap: 230312 bytes
+ESP32,IDENTITY,32,PASS,checksum=13,expected=13,elements=1024,mismatches=0
+ESP32,MIXED,32,PASS,checksum=4294965344,expected=4294965344,elements=1024,mismatches=0
+ESP32,IDENTITY,64,PASS,checksum=2,expected=2,elements=4096,mismatches=0
+ESP32,MIXED,64,PASS,checksum=4294966838,expected=4294966838,elements=4096,mismatches=0
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+DAY3 ESP32: ALL TESTS PASSED
+
+Running Day 2 timing benchmark (validation excluded)...
+
+Matrix: 32 x 32 | CPU: 160 MHz | Active RAM: 8192 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 6698             | 4294965344   |
+| 2      | 6690             | 4294965344   |
+| 3      | 6690             | 4294965344   |
+| 4      | 6690             | 4294965344   |
+| 5      | 6690             | 4294965344   |
++--------+------------------+--------------+
+| Mean   | 6691.60          | -            |
+| Min    | 6690             | -            |
+| Max    | 6698             | -            |
++--------+------------------+--------------+
+Mean execution time: 6.6916 ms
+
+Matrix: 64 x 64 | CPU: 160 MHz | Active RAM: 32768 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 53008            | 4294966838   |
+| 2      | 53008            | 4294966838   |
+| 3      | 53008            | 4294966838   |
+| 4      | 53008            | 4294966838   |
+| 5      | 53008            | 4294966838   |
++--------+------------------+--------------+
+| Mean   | 53008.00         | -            |
+| Min    | 53008            | -            |
+| Max    | 53008            | -            |
++--------+------------------+--------------+
+Mean execution time: 53.0080 ms
+
+Matrix: 96 x 96 | CPU: 160 MHz | Active RAM: 73728 bytes
++--------+------------------+--------------+
+| Trial  | Time (us)        | Checksum     |
++--------+------------------+--------------+
+| 1      | 178299           | 4294939504   |
+| 2      | 178299           | 4294939504   |
+| 3      | 178299           | 4294939504   |
+| 4      | 178299           | 4294939504   |
+| 5      | 178299           | 4294939504   |
++--------+------------------+--------------+
+| Mean   | 178299.00        | -            |
+| Min    | 178299           | -            |
+| Max    | 178299           | -            |
++--------+------------------+--------------+
+Mean execution time: 178.2990 ms
+
+All benchmark trials finished.

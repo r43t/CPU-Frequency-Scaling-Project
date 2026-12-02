@@ -1,0 +1,9 @@
+PS D:\Projects\enpm818l\final_project\test> gcc -std=c11 -O2 -Wall -Wextra -Werror host_reference.c -o host_reference.exe
+PS D:\Projects\enpm818l\final_project\test> .\host_reference.exe
+HOST,IDENTITY,32,PASS,checksum=13,elements=1024,mismatches=0
+HOST,MIXED,32,PASS,checksum=4294965344,elements=1024,mismatches=0
+HOST,IDENTITY,64,PASS,checksum=2,elements=4096,mismatches=0
+HOST,MIXED,64,PASS,checksum=4294966838,elements=4096,mismatches=0
+HOST,IDENTITY,96,PASS,checksum=11,elements=9216,mismatches=0
+HOST,MIXED,96,PASS,checksum=4294939504,elements=9216,mismatches=0
+DAY3 HOST: ALL TESTS PASSED

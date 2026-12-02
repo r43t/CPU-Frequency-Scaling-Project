@@ -1,0 +1,20 @@
+11:10:15.042 -> INA219 timing diagnostic at 0x45
+11:10:16.832 -> Original CONFIG: 0x3DDF
+11:10:16.832 -> CAL: 0x1000
+11:10:16.832 -> BADC: 11
+11:10:16.832 -> SADC: 11
+11:10:16.832 -> MODE: 7
+11:10:16.832 -> PHASE A: continuous mode; polling CNVR, then clearing via POWER read
+11:10:17.223 -> Continuous detection-to-detection: mean=8127.5 us, min=2864 us, max=8408 us, n=49
+11:10:17.223 -> Bus register I2C read: mean=545.1 us, min=540 us, max=564 us, n=665
+11:10:17.223 -> Power register I2C read: mean=543.4 us, min=540 us, max=552 us, n=50
+11:10:17.223 -> Continuous timeouts: 0
+11:10:17.223 -> PHASE B: single-shot triggered shunt+bus conversion
+11:10:17.223 -> Triggered CONFIG: 0x3DDB
+11:10:17.730 -> Trigger write I2C time: mean=434.3 us, min=432 us, max=440 us, n=50
+11:10:17.730 -> Trigger-start to ready: mean=9212.4 us, min=2148 us, max=9396 us, n=50
+11:10:17.730 -> Trigger-write-end to ready: mean=8778.1 us, min=1708 us, max=8956 us, n=50
+11:10:17.730 -> Triggered BUS register read: mean=544.4 us, min=540 us, max=560 us, n=787
+11:10:17.764 -> Triggered timeouts: 0
+11:10:17.764 -> Restored CONFIG: 0x3DDF
+11:10:17.764 -> Finished. Re-upload Seeeduino Day 6 logger for normal captures.

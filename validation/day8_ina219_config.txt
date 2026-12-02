@@ -1,0 +1,6 @@
+17:13:11.460 -> # INA219_CONFIG=0x3DDF
+17:13:12.963 -> # INA219_CAL=0x1000
+17:13:12.963 -> # INA219 configuration verified.
+17:13:12.963 -> timestamp_us,dt_us,voltage_V,current_mA,power_mW,marker_before,marker_after,boundary_overlap
+17:13:12.963 -> 12896,0,0.001,-2.000,-0.002,0,0,0
+17:13:12.963 -> 17896,5000,0.001,-2.000,-0.002,0,0,0

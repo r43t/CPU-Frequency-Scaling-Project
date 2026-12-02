@@ -1,0 +1,26 @@
+// ina219 conversion cadence test output
+
+17:34:55.828 -> INA219 conversion-ready cadence test (0x45)
+17:34:57.593 -> Configuration register: 0x3DDF
+17:34:57.593 -> Calibration register: 0x1000
+17:34:57.593 -> BADC bits: 11
+17:34:57.593 -> SADC bits: 11
+17:34:57.593 -> MODE bits: 7
+17:34:58.400 -> Completed conversions detected: 100
+17:34:58.400 -> Mean observed interval (us): 7622.84
+17:34:58.435 -> Minimum observed interval (us): 1104
+17:34:58.435 -> Maximum observed interval (us): 8216
+17:34:58.435 -> Overflow-flag observations: 0
+17:34:58.435 -> Test finished. Upload the Day 6 logger again before recording jobs.
+17:35:02.697 -> INA219 conversion-ready cadence test (0x45)
+17:35:04.480 -> Configuration register: 0x3DDF
+17:35:04.480 -> Calibration register: 0x1000
+17:35:04.480 -> BADC bits: 11
+17:35:04.480 -> SADC bits: 11
+17:35:04.480 -> MODE bits: 7
+17:35:05.305 -> Completed conversions detected: 100
+17:35:05.305 -> Mean observed interval (us): 7573.76
+17:35:05.305 -> Minimum observed interval (us): 556
+17:35:05.305 -> Maximum observed interval (us): 8220
+17:35:05.305 -> Overflow-flag observations: 0
+17:35:05.305 -> Test finished. Upload the Day 6 logger again before recording jobs.

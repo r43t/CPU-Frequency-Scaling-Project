@@ -1,0 +1,57 @@
+NVS Report Summary
+
+---- Opened the serial port COM7 ----
+NVS_INIT,OK
+
+ESP32 DAY 12 - Part B Timing Pilot
+
+=== Memory Information ===
+A allocation: 18432 bytes
+B allocation: 18432 bytes
+C allocation: 36864 bytes
+Total reserved matrix RAM: 73728 bytes
+Free internal 8-bit heap: 228240 bytes
+ESP32,IDENTITY,32,PASS,checksum=13,expected=13,elements=1024,mismatches=0
+ESP32,MIXED,32,PASS,checksum=4294965344,expected=4294965344,elements=1024,mismatches=0
+ESP32,IDENTITY,64,PASS,checksum=2,expected=2,elements=4096,mismatches=0
+ESP32,MIXED,64,PASS,checksum=4294966838,expected=4294966838,elements=4096,mismatches=0
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+Correctness checks: ALL PASSED
+
+ESP32 DAY 12 - PERIODIC JOB SCHEDULER
+PART_B_BOOT_STATE,0
+PART_B_WAITING_FOR_BOOT_BUTTON
+---- Closed the serial port COM7 ----
+---- Opened the serial port COM7 ----
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+Correctness checks: ALL PASSED
+
+ESP32 DAY 12 - PERIODIC JOB SCHEDULER
+PART_B_BOOT_STATE,2
+PART_B_ALREADY_COMPLETE
+
+=== PART B SAVED DIAGNOSTICS ===
+NVS_TRIAL,trial=1,freq=80,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000008,max_response_us=1061123,max_lateness_us=13,valid=1
+NVS_TRIAL,trial=2,freq=80,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000004,max_response_us=1061119,max_lateness_us=13,valid=1
+NVS_TRIAL,trial=3,freq=80,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000004,max_response_us=1061119,max_lateness_us=13,valid=1
+NVS_TRIAL,trial=4,freq=160,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000002,max_response_us=530138,max_lateness_us=11,valid=1
+NVS_TRIAL,trial=5,freq=160,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000002,max_response_us=530138,max_lateness_us=11,valid=1
+NVS_TRIAL,trial=6,freq=160,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000002,max_response_us=530138,max_lateness_us=11,valid=1
+NVS_TRIAL,trial=7,freq=240,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000002,max_response_us=353331,max_lateness_us=10,valid=1
+NVS_TRIAL,trial=8,freq=240,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000002,max_response_us=353331,max_lateness_us=10,valid=1
+NVS_TRIAL,trial=9,freq=240,policy=AWAKE,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=0,sleep_errors=0,wake_failures=0,actual_window_us=60000002,max_response_us=353331,max_lateness_us=10,valid=1
+NVS_TRIAL,trial=10,freq=80,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000004,max_response_us=1061123,max_lateness_us=13,valid=1
+NVS_TRIAL,trial=11,freq=80,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000013,max_response_us=1061130,max_lateness_us=21,valid=1
+NVS_TRIAL,trial=12,freq=80,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000004,max_response_us=1061132,max_lateness_us=21,valid=1
+NVS_TRIAL,trial=13,freq=160,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000011,max_response_us=530150,max_lateness_us=19,valid=1
+NVS_TRIAL,trial=14,freq=160,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000003,max_response_us=530150,max_lateness_us=19,valid=1
+NVS_TRIAL,trial=15,freq=160,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000011,max_response_us=530149,max_lateness_us=19,valid=1
+NVS_TRIAL,trial=16,freq=240,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000001,max_response_us=353343,max_lateness_us=18,valid=1
+NVS_TRIAL,trial=17,freq=240,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000009,max_response_us=353343,max_lateness_us=18,valid=1
+NVS_TRIAL,trial=18,freq=240,policy=LIGHT_SLEEP,jobs=20,checksum_failures=0,deadline_misses=0,sleep_successes=21,sleep_errors=0,wake_failures=0,actual_window_us=60000002,max_response_us=353343,max_lateness_us=18,valid=1
+NVS_REPORT_SUMMARY,found=18,missing=0,invalid=0
+=== END PART B DIAGNOSTICS ===

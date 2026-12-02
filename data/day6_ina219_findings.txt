@@ -1,0 +1,29 @@
+The INA219 was configured for continuous 12-bit bus-voltage and 
+shunt-voltage conversion (CONFIG = 0x3DDF), corresponding to a 
+nominal combined conversion period of approximately 1.064 ms. 
+Conversion-ready diagnostics measured a mean detection-to-detection 
+interval of 8.127 ms in continuous mode and a mean trigger-write-completion-to-ready 
+interval of 8.778 ms in single-shot mode. Individual I²C register 
+reads required approximately 0.545 ms. The discrepancy between the 
+configured nominal conversion time and the observed ready-detection 
+interval remains unresolved. Consequently, the 5 ms logger period is 
+verified as the software acquisition interval, but not as a guaranteed 
+independent ADC conversion interval.
+
+
+Day 6 — Measurement Logger Validation: The Seeeduino-based measurement 
+logger successfully captured timestamped voltage, current and power 
+measurements at approximately 5 ms intervals. GPIO25 job-boundary 
+markers enabled identification of individual 96 × 96 matrix 
+multiplication trials running on the ESP32 at 160 MHz. The corrected 
+INA219 configuration produced an idle power near 192 mW and marked 
+active power near 264 mW, consistent with earlier measurements. 
+Configuration register 0x3DDF indicated 12-bit bus- and shunt-voltage 
+ADCs with 8-sample averaging, corresponding to a nominal complete 
+conversion cycle of 8.52 ms. Conversion-ready diagnostics observed 
+mean intervals of 8.1275 ms in continuous mode and 8.7781 ms after 
+trigger-write completion in single-shot mode. Thus, the 5 ms CSV 
+interval represents the software logging cadence, not the independent 
+ADC update rate. Boundary timing and ADC averaging will be considered 
+when interpreting subsequent energy measurements.
+

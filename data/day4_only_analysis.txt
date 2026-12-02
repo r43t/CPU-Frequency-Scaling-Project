@@ -1,0 +1,79 @@
+## Day 4 — CPU Frequency Scaling and Timing Analysis
+
+### 1. Frequency Configuration
+
+- Successfully configured the ESP32 CPU at **80, 160, and 240 MHz** using `esp_pm_configure()`.
+- Set the minimum and maximum CPU frequencies equal to maintain a fixed operating frequency.
+- Disabled automatic light sleep.
+- Verified that the actual CPU frequency matched the requested frequency before and after each benchmark batch.
+- Added GPIO 2 transitions to mark the active computation interval.
+- Measured computation time using `esp_timer_get_time()`, with matrix initialization and checksum calculations excluded from timing.
+
+### 2. Execution-Time Results
+
+Mean execution time across five trials for each configuration:
+
+| Matrix dimension | 80 MHz (ms) | 160 MHz (ms) | 240 MHz (ms) |
+|---|---:|---:|---:|
+| 32×32 | 13.3960 | 6.6916 | 4.4612 |
+| 64×64 | 106.1180 | 53.0110 | 35.3300 |
+| 96×96 | 356.8900 | 178.3082 | 118.8400 |
+
+**Observation:** Execution time decreased consistently as CPU frequency increased for all three matrix dimensions.
+
+### 3. Frequency-Scaling Analysis
+
+Ideal inverse-frequency scaling predicts:
+
+\[
+\frac{t_1}{t_2}=\frac{f_2}{f_1}
+\]
+
+Measured speedups:
+
+| Matrix dimension | 80→160 MHz | 160→240 MHz | 80→240 MHz |
+|---|---:|---:|---:|
+| 32×32 | 2.0019× | 1.5000× | 3.0028× |
+| 64×64 | 2.0018× | 1.5005× | 3.0036× |
+| 96×96 | 2.0015× | 1.5004× | 3.0031× |
+| Ideal | 2.0000× | 1.5000× | 3.0000× |
+
+**Analysis:** The measured speedups closely matched ideal inverse-frequency scaling. Increasing frequency from 80 to 240 MHz reduced execution time by approximately 66.7% for all matrix dimensions.
+
+This indicates that execution time was strongly dependent on CPU frequency under the tested conditions. Minor departures from ideal scaling may reflect timing resolution, instruction execution, memory behavior, or system activity; their individual contributions were not isolated.
+
+### 4. Trial Variation and Measurement Overhead
+
+**Trial-to-trial variation:**
+
+- Seven of the nine configurations produced identical execution times across all five trials at microsecond resolution.
+- Maximum observed variation was 8 µs, occurring for the 32×32 matrix at 160 MHz.
+- All other configurations had observed ranges of 0–6 µs.
+
+**Empty-harness measurements:**
+
+| Frequency | Mean overhead | Observed range |
+|---|---:|---|
+| 80 MHz | 1.30 µs | 1–2 µs |
+| 160 MHz | 0.00 µs | 0 µs |
+| 240 MHz | 0.35 µs | 0–1 µs |
+
+**Analysis:** Measurement overhead was negligible relative to the matrix multiplication runtimes. Zero-microsecond harness measurements reflect the limited resolution of the timer rather than zero execution cost. Raw execution times were retained without overhead subtraction.
+
+### 5. Validation and Interpretation
+
+- All **45 benchmark trials** completed successfully.
+- All trials produced the expected checksums for their respective matrix dimensions.
+- CPU frequency readbacks matched the requested settings before and after each benchmark batch.
+- The results demonstrate nearly ideal execution-time scaling across 80–240 MHz.
+- The very low observed timing variation suggests repeatable execution under the tested conditions, although it does not exclude interrupt or scheduling effects.
+- The GPIO boundaries were implemented in software but were not independently verified using external instrumentation.
+
+### 6. Implications for Subsequent Experiments
+
+- The measured runtimes provide the execution-time baseline for subsequent active-energy and energy-delay-product calculations.
+- The 240 MHz configuration minimized **measured execution time** for every matrix dimension.
+- Whether 240 MHz also minimizes active energy or energy-delay product remains undetermined until power measurements are collected.
+- The runtimes will also be used to evaluate completion deadlines in the periodic workload experiment.
+
+**Day 4 conclusion:** All three CPU frequencies were configured successfully, computational correctness was preserved, and execution times closely followed ideal inverse-frequency scaling. The resulting timing dataset is suitable for subsequent energy analysis.

@@ -1,0 +1,38 @@
+---- Opened the serial port COM7 ----
+
+ESP32 Day 7 - Part A Batch Validation
+
+=== Memory Information ===
+A allocation: 18432 bytes
+B allocation: 18432 bytes
+C allocation: 36864 bytes
+Total reserved matrix RAM: 73728 bytes
+Free internal 8-bit heap: 230024 bytes
+ESP32,IDENTITY,32,PASS,checksum=13,expected=13,elements=1024,mismatches=0
+ESP32,MIXED,32,PASS,checksum=4294965344,expected=4294965344,elements=1024,mismatches=0
+ESP32,IDENTITY,64,PASS,checksum=2,expected=2,elements=4096,mismatches=0
+ESP32,MIXED,64,PASS,checksum=4294966838,expected=4294966838,elements=4096,mismatches=0
+ESP32,IDENTITY,96,PASS,checksum=11,expected=11,elements=9216,mismatches=0
+ESP32,MIXED,96,PASS,checksum=4294939504,expected=4294939504,elements=9216,mismatches=0
+
+Correctness checks: ALL PASSED
+
+Starting Day 7 full-batch validation...
+BATCH_HEADER,size,freq_mhz,reps,elapsed_us,us_per_job,checksum
+I (6550) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 80, Light sleep: DISABLED
+CPU,FREQUENCY,target=80,actual=80
+PILOT,32,80,2467,33060928,13401.268,4294965344
+PILOT,64,80,313,33212633,106110.649,4294966838
+PILOT,96,80,94,33548564,356899.617,4294939504
+I (113880) pm: Frequency switching config: CPU_MAX: 160, APB_MAX: 160, APB_MIN: 160, Light sleep: DISABLED
+CPU,FREQUENCY,target=160,actual=160
+PILOT,32,160,2467,16516941,6695.152,4294965344
+PILOT,64,160,313,16592950,53012.620,4294966838
+PILOT,96,160,94,16760772,178306.085,4294939504
+I (170980) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 240, APB_MIN: 240, Light sleep: DISABLED
+CPU,FREQUENCY,target=240,actual=240
+PILOT,32,240,2467,11008240,4462.197,4294965344
+PILOT,64,240,313,11058996,35332.256,4294966838
+PILOT,96,240,94,11170846,118838.787,4294939504
+
+DAY 7 BATCH VALIDATION COMPLETE
